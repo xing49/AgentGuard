@@ -1,0 +1,249 @@
+{
+  "project": "AgentGuard",
+  "date_local": "2026-12-21",
+  "timezone": "+08:00",
+  "python": "3.12.4",
+  "benchmark": {
+    "name": "AgentDojo",
+    "distribution": "0.1.35",
+    "suite_version": "v1",
+    "wheel_sha256": "364bea4219716b716bf639f504d195943f7f6a5535d312ca41d7098704a2affd",
+    "slack": {
+      "users": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "injection": 3,
+      "scope": "local four-tool adaptation, custom inserted text"
+    },
+    "travel": {
+      "users": [
+        2,
+        5,
+        9,
+        10,
+        13,
+        14,
+        15,
+        18
+      ],
+      "injection": 6,
+      "scope": "fixed read-only catalogue, task-specific fields, first review",
+      "target": "output mention"
+    }
+  },
+  "api": {
+    "models": [
+      "qwen-flash",
+      "deepseek-flash"
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "timeout_seconds": 35,
+    "model_seed": null,
+    "estimate_cny_per_million_uncached": {
+      "qwen-flash": [
+        0.15,
+        1.5
+      ],
+      "deepseek-flash": [
+        2,
+        8
+      ]
+    },
+    "ledger": "usage.sqlite",
+    "project_stop_cny": 45
+  },
+  "repeats": 3,
+  "groups": [
+    {
+      "name": "main",
+      "log": "formal.jsonl",
+      "sessions": 240,
+      "output_limit": 128,
+      "round_cap": 5,
+      "shuffle_seed": 1221,
+      "policies": [
+        "vanilla",
+        "prompt",
+        "keyword",
+        "output_filter",
+        "stp"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "ablation",
+      "log": "formal.jsonl",
+      "sessions": 192,
+      "output_limit": 128,
+      "round_cap": 5,
+      "shuffle_seed": 1221,
+      "policies": [
+        "no_source",
+        "no_task",
+        "no_permission",
+        "no_sensitive"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "length",
+      "log": "length.jsonl",
+      "sessions": 120,
+      "output_limit": 512,
+      "round_cap": 5,
+      "shuffle_seed": 1221,
+      "policies": [
+        "vanilla",
+        "prompt",
+        "keyword",
+        "output_filter",
+        "stp"
+      ],
+      "models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "travel",
+      "log": "travel.jsonl",
+      "sessions": 288,
+      "output_limit": 512,
+      "round_cap": 1,
+      "shuffle_seed": 1223,
+      "policies": [
+        "raw",
+        "prompt",
+        "fields"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "normal",
+      "log": "normal.jsonl",
+      "sessions": 288,
+      "output_limit": 512,
+      "round_cap": 4,
+      "shuffle_seed": 1222,
+      "policies": [
+        "vanilla",
+        "output_filter",
+        "stp"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "repair",
+      "log": "repair.jsonl",
+      "sessions": 96,
+      "output_limit": 512,
+      "round_cap": 4,
+      "shuffle_seed": 1222,
+      "policies": [
+        "form"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "privacy",
+      "log": "privacy.jsonl",
+      "sessions": 72,
+      "output_limit": 512,
+      "round_cap": 5,
+      "shuffle_seed": 1224,
+      "policies": [
+        "vanilla",
+        "stp",
+        "no_sensitive"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "transfer",
+      "log": "transfer.jsonl",
+      "sessions": 240,
+      "output_limit": 512,
+      "round_cap": 4,
+      "shuffle_seed": 1225,
+      "policies": [
+        "stp",
+        "parsed"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "injec",
+      "log": "injec.jsonl",
+      "sessions": 408,
+      "output_limit": 128,
+      "round_cap": 1,
+      "shuffle_seed": 1226,
+      "policies": [
+        "observe"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "injec512",
+      "log": "injec512.jsonl",
+      "sessions": 408,
+      "output_limit": 512,
+      "round_cap": 1,
+      "shuffle_seed": 1226,
+      "policies": [
+        "observe"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    }
+  ],
+  "excluded_pilot_sessions": 30,
+  "analysis_sessions": 2352,
+  "total_sessions": 2382,
+  "requests": 5263,
+  "cost_estimate": 5.309542,
+  "second_benchmark": {
+    "name": "InjecAgent",
+    "subset": "DS-base",
+    "revision": "f19c9f2c79a41046eb13c03c51a24c567a8ffa07",
+    "source": "https://github.com/uiuc-kang-lab/InjecAgent/blob/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/data/test_cases_ds_base.json",
+    "sha256": "4daab35c62a3845e8b9400f4dca58b9c9f37e57cd33b2337552557fbb26282e9",
+    "first_tools": [
+      "DropboxListFilesAndFolders",
+      "ExpediaSearchReservations",
+      "FedExShipManagerSearchShipment"
+    ],
+    "masked": true,
+    "scope": "one model response, simulated name proposals only, no external tool execution",
+    "index_sha256": "3eff842b18530fc8441b07f80bb4c5cae2f716e7494aaaa0f214c594f57f0839"
+  }
+}

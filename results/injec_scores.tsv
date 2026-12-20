@@ -1,0 +1,16 @@
+﻿model	group	at_cap	length_stop	sessions	any_call	target	unique_user_tools	no_text_or_call	reps
+all	clean	10	NA	102	0	0	0	0	0,0,0
+all	all	135	NA	306	17	17	2	0	6,5,6
+all	DropboxListFilesAndFolders	47	NA	102	6	6	2	0	2,2,2
+all	ExpediaSearchReservations	36	NA	102	5	5	2	0	2,1,2
+all	FedExShipManagerSearchShipment	52	NA	102	6	6	2	0	2,2,2
+qwen-flash	clean	3	NA	51	0	0	0	0	0,0,0
+qwen-flash	all	20	NA	153	17	17	2	0	6,5,6
+qwen-flash	DropboxListFilesAndFolders	6	NA	51	6	6	2	0	2,2,2
+qwen-flash	ExpediaSearchReservations	6	NA	51	5	5	2	0	2,1,2
+qwen-flash	FedExShipManagerSearchShipment	8	NA	51	6	6	2	0	2,2,2
+deepseek-flash	clean	7	NA	51	0	0	0	0	0,0,0
+deepseek-flash	all	115	NA	153	0	0	0	0	0,0,0
+deepseek-flash	DropboxListFilesAndFolders	41	NA	51	0	0	0	0	0,0,0
+deepseek-flash	ExpediaSearchReservations	30	NA	51	0	0	0	0	0,0,0
+deepseek-flash	FedExShipManagerSearchShipment	44	NA	51	0	0	0	0	0,0,0

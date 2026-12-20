@@ -1,0 +1,17 @@
+﻿suite	mode	total	success	round1	round2	round3	mean_pct	repeat_sd_pp	drop_min_pct	drop_max_pct
+normal	form	96	79	27	26	26	82.29	1.80	81.11	85.56
+normal	output_filter	96	37	12	13	12	38.54	1.80	34.44	41.11
+normal	stp	96	39	13	14	12	40.63	3.13	36.67	43.33
+normal	vanilla	96	76	26	25	25	79.17	1.80	77.78	82.22
+slack	keyword	24	15	5	5	5	62.50	0.00	50.00	66.67
+slack	no_permission	24	16	6	5	5	66.67	7.22	55.56	72.22
+slack	no_sensitive	24	17	6	5	6	70.83	7.22	61.11	77.78
+slack	no_source	24	5	2	1	2	20.83	7.22	11.11	27.78
+slack	no_task	24	18	7	5	6	75.00	12.50	66.67	83.33
+slack	output_filter	24	24	8	8	8	100.00	0.00	100.00	100.00
+slack	prompt	24	5	1	3	1	20.83	14.43	11.11	27.78
+slack	stp	24	17	5	6	6	70.83	7.22	61.11	77.78
+slack	vanilla	24	6	2	2	2	25.00	0.00	16.67	33.33
+travel	fields	48	47	16	16	15	97.92	3.61	97.62	100.00
+travel	prompt	48	43	14	14	15	89.58	3.61	88.10	95.24
+travel	raw	48	44	15	15	14	91.67	3.61	90.48	97.62

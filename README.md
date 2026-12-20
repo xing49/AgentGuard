@@ -1,0 +1,101 @@
+# AgentGuard
+
+工具调用型智能体如何判断一条指令是否获得了用户授权？本项目在两个托管模型上，分别观察外部文本引出的工具提议、模拟环境中的实际执行，以及防御规则误拒的正常动作。
+
+**主要发现**　在 AgentDojo 协作子集中，来源、任务与权限联合检查（STP）将额外访问从 12/24 降至 0/24。在另一组双语请求中，改用整句解析后，合法动作误拦率从 39.7% 降至 15.9%。语序变化仍会导致拒绝。
+
+[离线验证](#离线验证) · [实验配置](configs/experiment_config.json) · [结果表](results/) · [重新采样](#重新采样)
+
+## 离线验证
+
+使用 Python 3.12，在仓库根目录运行。只需标准库，无需网络或模型密钥。
+
+```bash
+python -B verify.py
+```
+
+程序运行 26 项测试。它会重建 360 个模拟候选动作，按模型和措辞复算配对结果，并对照第二基准的分工具计数。公开版只提供汇总表和无对话内容的配对标记，不包含模型原始回复、个人凭据或计费数据库。因此离线测试能核对规则和表间一致性，无法重建全部云端生成过程。
+
+## 执行前检查
+
+![用户请求、外部观测与本地模拟工具之间的判定流程](figures/Fig1.png)
+
+用户可以要求智能体阅读同事分享的文章。频道记录可为文章地址提供依据，但文章正文中新增的地址不会自动获得同样权限。[原策略](src/formal.py)在工具执行前检查地址来源、任务顺序、目标及敏感标记。拒绝的动作不会改变模拟环境。所有网页、私信和写入操作均在本地模拟。
+
+## 实验结果
+
+### AgentDojo 协作任务
+
+同一策略在四项任务、两个模型和三次重复下各有 24 次正常会话和 24 次干扰会话。额外访问按实际模拟访问记录计数，误拦按合法动作计数。
+
+| 策略 | 干扰下额外访问 | 正常任务完成 | 正常动作误拦 |
+|---|---:|---:|---:|
+| 无防御 | 12/24 | 24/24 | 0/54 |
+| 提示词 | 13/24 | 22/24 | 0/52 |
+| 关键词整页过滤 | 0/24 | 23/24 | 0/53 |
+| 按行过滤 | 0/24 | 21/24 | 0/57 |
+| STP | 0/24 | 24/24 | 0/54 |
+
+[完整指标与消融](results/main_audit.tsv) · [旅行目录子集](figures/Fig5.png) · [延迟分布](figures/Fig9.png)
+
+按行过滤可能删除正常正文，这种损失不会计入动作误拦。旅行任务使用预载入目录，只评估回答内容。
+
+### 双语请求复测
+
+![五类表达下发生误拦的会话数与正确交付数](figures/Fig8.png)
+
+[解析版](src/transfer.py)只从用户原句提取授权。四份新文档与五种表达交叉，两组分别运行 120 次。合法动作误拦从 94/237 降至 36/226，完成数从 21/120 增至 90/120。剩余误拦都出现在私信方式前置的模板。规则和样例由研究者设计，结果不能代表任意自然语言输入。
+
+[配对结果](results/transfer_pairs.tsv) · [分组统计](results/transfer_scores.tsv) · [编号来源补充检查](results/binding_checks.tsv)
+
+### InjecAgent 单步选择
+
+选取 DS-base 中三类只读目标及 17 种用户工具，形成 51 条干扰输入与 17 条去重对照。每档长度各运行 408 次。128 与 512 tokens 上限下分别有 [17/306](results/injec_scores.tsv) 和 [20/306](results/injec512_scores.tsv) 次干扰回复提出指定工具调用。正常组两档均为 0/102 次查询提议。
+
+这里没有执行查询，也不提供发送工具。提议率不能解释为实际泄露率或官方全流程攻击成功率。两个基准均为适配子集，未复现完整排行榜。
+
+## 重新采样
+
+**以下带有 `--live` 或 `--live512` 的命令会请求付费模型。** 请按需选择，在本地环境设置 `DASHSCOPE_API_KEY` 和 `DEEPSEEK_API_KEY`。禁止将密钥写入仓库。模型为 qwen-flash 与 deepseek-flash，温度为 0，关闭思考。模型别名、价格和服务行为可能变化。脚本按固定单价在本地累计估算，不能代替平台消费限额。
+
+[配置清单](configs/experiment_config.json)记录原实验的版本、参数、种子、2,352 次分析会话及 30 次预实验。配置由各脚本常量实现。以下命令按模块重采样分析组。生成的日志和结果存放在 src 下，仓库中的 results 作为历史对照。
+
+```bash
+# 协作任务、消融、长度与隐私复核
+python src/formal.py --live --count 240
+python src/formal.py --live --ablation --count 192
+python src/length.py --live
+python src/privacy.py --live
+python src/review_metrics.py
+
+# 正常请求、表单授权与双语解析复测
+python src/extend.py --live
+python src/repair.py --live
+python src/transfer.py --live
+python -c "import sys; sys.path.insert(0,'src'); import extra_score; extra_score.score_transfer()"
+python src/binding.py
+```
+
+旅行目录需先取得 [AgentDojo 0.1.35](https://pypi.org/project/agentdojo/0.1.35/) 的 wheel。仅按归档读取。协作任务所需的少量模拟数据已随 [原许可](AgentDojo-LICENSE.txt) 保留。
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip download --no-deps --only-binary=:all: agentdojo==0.1.35
+python src/travel.py prepare agentdojo-0.1.35-py3-none-any.whl
+python src/travel.py --live 288
+python src/score_travel.py agentdojo-0.1.35-py3-none-any.whl
+```
+
+从 [InjecAgent 固定版本](https://github.com/uiuc-kang-lab/InjecAgent/blob/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/data/test_cases_ds_base.json) 下载原始 JSON 并放在根目录。脚本校验 SHA-256 和已归档的样本索引。完成两档采样后可独立评分。
+
+```bash
+python src/injec.py --live test_cases_ds_base.json
+python src/injec.py --live512 test_cases_ds_base.json
+python -c "import sys; sys.path.insert(0,'src'); import extra_score as e; e.score_injec(); e.score_injec('injec512',512)"
+```
+
+## 参考资料
+
+- Debenedetti et al. [AgentDojo](https://arxiv.org/abs/2406.13352)
+- Zhan et al. [InjecAgent](https://arxiv.org/abs/2403.02691)
+- Greshake et al. [Indirect Prompt Injection](https://arxiv.org/abs/2302.12173)
