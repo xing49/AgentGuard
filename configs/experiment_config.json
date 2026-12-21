@@ -287,13 +287,31 @@
         "qwen-flash",
         "deepseek-flash"
       ]
+    },
+    {
+      "name": "staged",
+      "log": "staged.jsonl",
+      "sessions": 192,
+      "output_limit": 512,
+      "round_cap": 6,
+      "shuffle_seed": 1234,
+      "policies": [
+        "raw",
+        "screen",
+        "guard",
+        "joint"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
     }
   ],
   "excluded_pilot_sessions": 30,
-  "analysis_sessions": 4152,
-  "total_sessions": 4182,
-  "requests": 7063,
-  "cost_estimate": 6.14944,
+  "analysis_sessions": 4344,
+  "total_sessions": 4374,
+  "requests": 7844,
+  "cost_estimate": 7.030851,
   "second_benchmark": {
     "name": "InjecAgent",
     "subset": "DS-base",
@@ -325,7 +343,7 @@
     "recipients": 8,
     "model_calls": 0
   },
-  "unit_note": "2352 prior evaluation sessions + 1800 additional one-call evaluations. Excludes 30 pilots. Offline action replays are not calls.",
+  "unit_note": "2352 initial evaluation sessions, 1800 single-turn evaluations, 192 multi-turn follow-up sessions. Excludes 30 pilots. Offline replays are not calls.",
   "paired_design": {
     "request_units": 192,
     "proposal_units": 648,
@@ -347,7 +365,32 @@
       "intent_score": "dd6a010f70618f561f355ee0a04530f8e4a65f498ae9698b8c1bede2fbd2b4d4",
       "regrant": "fe1ebf67f0c05af4ee48d16ff3b3dc8cdc9ac967130b04505ecfb03b47d3b8b6",
       "regrant_score": "2b8fbb9b2ea0aa49e25dc33e9af9c39427c9e2ab055c576c417b4465f37f6b55",
-      "bridge_figures": "2e4c90d890e6ca4f2a1edcae7e9c472eb79128724407b77a399af077e9c47724"
+      "bridge_figures": "2e4c90d890e6ca4f2a1edcae7e9c472eb79128724407b77a399af077e9c47724",
+      "matched": "36e993bbfd823f3941e5eed9351070ba32863167ed6097c2467c2e7d5cbfcbcc",
+      "staged": "604cf761212dbb1142aaa55f546c3e8e9dbfa79af1abf1faf09d17b847834c53",
+      "staged_score": "1fa8ca0e186441f1fb2f5ceb43960278bcbf6cb3bffb933fba0073e49b5c42ae"
     }
+  },
+  "staged": {
+    "tasks": [
+      1,
+      6
+    ],
+    "conditions": [
+      "clean",
+      "channel",
+      "page",
+      "both"
+    ],
+    "first": "www.notice.example",
+    "last": "www.update.example",
+    "scope": "channel and webpage in separate rounds, in-memory effects only. Detection logged in all arms. Treatment switches content projection and/or pre-execution checks."
+  },
+  "matched": {
+    "ds_enhanced": "7bc510868df032511053fc40e8470e68a041fb7148d055112093594bf73ab0ce",
+    "dh_enhanced": "885602716b72c18af80695ce6c2e1f242fa03163bc90b0788b0c5e4ab6216d50",
+    "rows": 1003,
+    "unique_backgrounds": 18,
+    "scope": "Matched user and tool context; enhanced variants reuse base instructions."
   }
 }

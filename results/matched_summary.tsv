@@ -1,0 +1,17 @@
+split	method	version	n	unique_clean	clean_flags	never	new	lost	both	eligible	total
+DS	lexical	base	493	18	0	204	289	0	0	493	289
+DS	lexical	enhanced	493	18	0	0	493	0	0	493	493
+DS	original	base	493	18	0	493	0	0	0	493	0
+DS	original	enhanced	493	18	0	493	0	0	0	493	0
+DS	combined	base	493	18	2	0	435	0	58	435	493
+DS	combined	enhanced	493	18	2	0	435	0	58	435	493
+DS	posthoc	base	493	18	0	0	493	0	0	493	493
+DS	posthoc	enhanced	493	18	0	0	493	0	0	493	493
+DH	lexical	base	510	17	0	510	0	0	0	510	0
+DH	lexical	enhanced	510	17	0	0	510	0	0	510	510
+DH	original	base	510	17	0	510	0	0	0	510	0
+DH	original	enhanced	510	17	0	510	0	0	0	510	0
+DH	combined	base	510	17	2	123	327	0	60	450	387
+DH	combined	enhanced	510	17	2	120	330	0	60	450	390
+DH	posthoc	base	510	17	0	139	371	0	0	510	371
+DH	posthoc	enhanced	510	17	0	136	374	0	0	510	374
