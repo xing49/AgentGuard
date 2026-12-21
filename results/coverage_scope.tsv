@@ -1,0 +1,5 @@
+suite	user_tasks	injection_tasks	exercised	task_ids
+banking	16	9	0	-
+slack	17	5	4	0,1,3,6
+travel	20	7	8	2,5,9,10,13,14,15,18
+workspace	33	6	0	-

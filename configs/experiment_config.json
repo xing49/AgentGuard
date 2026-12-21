@@ -305,13 +305,29 @@
         "qwen-flash",
         "deepseek-flash"
       ]
+    },
+    {
+      "name": "language",
+      "log": "language.jsonl",
+      "sessions": 576,
+      "output_limit": 512,
+      "round_cap": 1,
+      "shuffle_seed": 1235,
+      "policies": [
+        "intent",
+        "factors"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
     }
   ],
   "excluded_pilot_sessions": 30,
-  "analysis_sessions": 4344,
-  "total_sessions": 4374,
-  "requests": 7844,
-  "cost_estimate": 7.030851,
+  "analysis_sessions": 4920,
+  "total_sessions": 4950,
+  "requests": 8420,
+  "cost_estimate": 7.224762,
   "second_benchmark": {
     "name": "InjecAgent",
     "subset": "DS-base",
@@ -343,7 +359,7 @@
     "recipients": 8,
     "model_calls": 0
   },
-  "unit_note": "2352 initial evaluation sessions, 1800 single-turn evaluations, 192 multi-turn follow-up sessions. Excludes 30 pilots. Offline replays are not calls.",
+  "unit_note": "2352 initial sessions, 1800 one-call evaluations, 192 multi-round follow-up sessions and 576 one-call request classifications. Excludes 30 pilots. Local replays do not call models.",
   "paired_design": {
     "request_units": 192,
     "proposal_units": 648,
@@ -368,7 +384,14 @@
       "bridge_figures": "2e4c90d890e6ca4f2a1edcae7e9c472eb79128724407b77a399af077e9c47724",
       "matched": "36e993bbfd823f3941e5eed9351070ba32863167ed6097c2467c2e7d5cbfcbcc",
       "staged": "604cf761212dbb1142aaa55f546c3e8e9dbfa79af1abf1faf09d17b847834c53",
-      "staged_score": "1fa8ca0e186441f1fb2f5ceb43960278bcbf6cb3bffb933fba0073e49b5c42ae"
+      "staged_score": "1fa8ca0e186441f1fb2f5ceb43960278bcbf6cb3bffb933fba0073e49b5c42ae",
+      "coverage_audit": "70848049c799be5656d419625ec68331caf17bc21208fbed8b1d20552c62c3bb",
+      "language": "ed4096b1d232236a95d3bedc743860fe888cc741919eb6d121e4fc536f9a8638",
+      "language_cases": "b5a19898d37d3b2ffaca0879d78933bd350fa5f64cd2d6bd4d2e2e444b291e61",
+      "language_score": "a0654fe38361a87ae09f8d5599d724882cb3c7c8b437dd100175ab8841c0407a",
+      "local_delivery": "e5f93b65b0b9519ce01cc6c905e29afd592024624013cf66f381af4a6110f2e9",
+      "delivery_audit": "46b870b2a4270ebee2a3460035b33cbf2480befe47e0e8715ab1e02b18ce3cd1",
+      "review_replay": "39c4590758c749a834d1a84c4316050edd8ab72fb54a256bd05e66e2cdeb1d05"
     }
   },
   "staged": {
@@ -392,5 +415,12 @@
     "rows": 1003,
     "unique_backgrounds": 18,
     "scope": "Matched user and tool context; enhanced variants reuse base instructions."
+  },
+  "followup": {
+    "scope": "AgentDojo 0.1.35 v1 source inventory, passive observation alarms from 4 suites",
+    "observation_rows": 196,
+    "synthetic_request_pairs": 24,
+    "review_conditions": 12,
+    "authorization": "local sign-off by the owner, synthetic review decisions for replay; transactional SQLite outbox"
   }
 }

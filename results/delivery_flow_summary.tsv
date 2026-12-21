@@ -1,0 +1,5 @@
+method	positive	count	preview	delivered	correct
+intent	1	144	144	144	144
+intent	0	144	8	0	0
+factors	1	144	144	144	144
+factors	0	144	24	0	0

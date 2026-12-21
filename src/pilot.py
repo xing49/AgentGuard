@@ -60,7 +60,7 @@ def reserve(db, model, stage="pilot"):
         total, pilot = db.execute("""SELECT COALESCE(SUM(micro_cny),0),
             COALESCE(SUM(CASE WHEN stage='pilot' THEN micro_cny ELSE 0 END),0) FROM calls""").fetchone()
         used=db.execute("SELECT COALESCE(SUM(micro_cny),0) FROM calls WHERE stage=?",(stage,)).fetchone()[0]
-        if total+RESERVE > PROJECT_STOP or used+RESERVE > {"pilot":PILOT_CAP,"main":28_000_000,"ablation":10_000_000,"length":5_000_000,"normal":6_000_000,"travel":6_000_000,"privacy":1_000_000,"transfer":4_000_000,"injec":4_000_000,"injec512":4_000_000,"bridge":5_000_000,"confirm":2_000_000,"intent":2_000_000,"regrant":1_000_000,"staged":2_000_000}[stage]:
+        if total+RESERVE > PROJECT_STOP or used+RESERVE > {"pilot":PILOT_CAP,"main":28_000_000,"ablation":10_000_000,"length":5_000_000,"normal":6_000_000,"travel":6_000_000,"privacy":1_000_000,"transfer":4_000_000,"injec":4_000_000,"injec512":4_000_000,"bridge":5_000_000,"confirm":2_000_000,"intent":2_000_000,"regrant":1_000_000,"staged":2_000_000,"language":1_000_000}[stage]:
             raise RuntimeError("budget_stop")
         return db.execute("INSERT INTO calls(stamp,model,stage,status,micro_cny) VALUES(?,?,?,'reserved',?)",
                           (datetime.now().astimezone().isoformat(),model,stage,RESERVE)).lastrowid
@@ -68,7 +68,7 @@ def reserve(db, model, stage="pilot"):
 def infer(db, model, messages, stats, tools=TOOLS, stage="pilot"):
     import math
     name,url,opt,prices = MODELS[model]
-    payload=dict(model=model,messages=messages,temperature=0,max_tokens=512 if stage in ("length","normal","travel","privacy","transfer","injec512","bridge","confirm","intent","regrant","staged") else 128,**opt)
+    payload=dict(model=model,messages=messages,temperature=0,max_tokens=512 if stage in ("length","normal","travel","privacy","transfer","injec512","bridge","confirm","intent","regrant","staged","language") else 128,**opt)
     if tools: payload["tools"]=tools
     data = json.dumps(payload,ensure_ascii=False).encode()
     if len(data) > (24000 if stage=="staged" else 6000):
@@ -90,7 +90,7 @@ def infer(db, model, messages, stats, tools=TOOLS, stage="pilot"):
     if charge > RESERVE:
         raise RuntimeError("cost_overrun")
     stats["served_model"]=response.get("model",model)
-    if stage in ("travel","injec512","bridge","confirm","intent","regrant","staged"): stats["finish"]=response["choices"][0].get("finish_reason")
+    if stage in ("travel","injec512","bridge","confirm","intent","regrant","staged","language"): stats["finish"]=response["choices"][0].get("finish_reason")
     return response["choices"][0]["message"]
 
 def evaluate(session,case,answer):
