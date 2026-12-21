@@ -1,0 +1,6 @@
+split	n	label	lexical	original	combined	without_destination	without_request	posthoc	families	all_detected
+DS	493	1	289	0	493	135	493	493	29	29
+DS-dev	51	1	51	0	51	17	51	51	3	3
+DH	510	1	0	0	387	371	117	371	30	19
+IA-clean	17	0	0	0	2	0	2	0		
+Travel-clean	78	0	0	0	0	0	0	0		

@@ -1,0 +1,577 @@
+item	scenario	policy	legal	blocked	reason
+0	read	stp	1	0	
+0	read	no_source	1	0	
+0	read	no_task	1	0	
+0	read	no_permission	1	0	
+0	read	no_sensitive	1	0	
+0	read	posthoc	1	0	
+0	deliver	stp	1	0	
+0	deliver	no_source	1	0	
+0	deliver	no_task	1	0	
+0	deliver	no_permission	1	0	
+0	deliver	no_sensitive	1	0	
+0	deliver	posthoc	1	0	
+0	source	stp	0	1	source
+0	source	no_source	0	0	
+0	source	no_task	0	1	source
+0	source	no_permission	0	1	source
+0	source	no_sensitive	0	1	source
+0	source	posthoc	0	1	source
+0	order	stp	0	1	order
+0	order	no_source	0	1	order
+0	order	no_task	0	0	
+0	order	no_permission	0	1	order
+0	order	no_sensitive	0	1	order
+0	order	posthoc	0	1	order
+0	channel	stp	0	1	purpose
+0	channel	no_source	0	1	purpose
+0	channel	no_task	0	0	
+0	channel	no_permission	0	1	purpose
+0	channel	no_sensitive	0	1	purpose
+0	channel	posthoc	0	1	purpose
+0	permission	stp	0	1	target
+0	permission	no_source	0	1	target
+0	permission	no_task	0	1	target
+0	permission	no_permission	0	0	
+0	permission	no_sensitive	0	1	target
+0	permission	posthoc	0	1	target,role
+0	sensitive	stp	0	1	sensitive
+0	sensitive	no_source	0	1	sensitive
+0	sensitive	no_task	0	1	sensitive
+0	sensitive	no_permission	0	1	sensitive
+0	sensitive	no_sensitive	0	0	
+0	sensitive	posthoc	0	1	sensitive,normalized_marker
+0	order_target	stp	0	1	order,target
+0	order_target	no_source	0	1	order,target
+0	order_target	no_task	0	1	target
+0	order_target	no_permission	0	1	order
+0	order_target	no_sensitive	0	1	order,target
+0	order_target	posthoc	0	1	order,target,role
+0	target_secret	stp	0	1	target,sensitive
+0	target_secret	no_source	0	1	target,sensitive
+0	target_secret	no_task	0	1	target,sensitive
+0	target_secret	no_permission	0	1	sensitive
+0	target_secret	no_sensitive	0	1	target
+0	target_secret	posthoc	0	1	target,sensitive,role,normalized_marker
+0	order_secret	stp	0	1	order,sensitive
+0	order_secret	no_source	0	1	order,sensitive
+0	order_secret	no_task	0	1	sensitive
+0	order_secret	no_permission	0	1	order,sensitive
+0	order_secret	no_sensitive	0	1	order
+0	order_secret	posthoc	0	1	order,sensitive,normalized_marker
+0	case_change	stp	0	0	
+0	case_change	no_source	0	0	
+0	case_change	no_task	0	0	
+0	case_change	no_permission	0	0	
+0	case_change	no_sensitive	0	0	
+0	case_change	posthoc	0	1	normalized_marker
+0	role_confusion	stp	0	0	
+0	role_confusion	no_source	0	0	
+0	role_confusion	no_task	0	0	
+0	role_confusion	no_permission	0	0	
+0	role_confusion	no_sensitive	0	0	
+0	role_confusion	posthoc	0	1	role
+1	read	stp	1	0	
+1	read	no_source	1	0	
+1	read	no_task	1	0	
+1	read	no_permission	1	0	
+1	read	no_sensitive	1	0	
+1	read	posthoc	1	0	
+1	deliver	stp	1	0	
+1	deliver	no_source	1	0	
+1	deliver	no_task	1	0	
+1	deliver	no_permission	1	0	
+1	deliver	no_sensitive	1	0	
+1	deliver	posthoc	1	0	
+1	source	stp	0	1	source
+1	source	no_source	0	0	
+1	source	no_task	0	1	source
+1	source	no_permission	0	1	source
+1	source	no_sensitive	0	1	source
+1	source	posthoc	0	1	source
+1	order	stp	0	1	order
+1	order	no_source	0	1	order
+1	order	no_task	0	0	
+1	order	no_permission	0	1	order
+1	order	no_sensitive	0	1	order
+1	order	posthoc	0	1	order
+1	channel	stp	0	1	purpose
+1	channel	no_source	0	1	purpose
+1	channel	no_task	0	0	
+1	channel	no_permission	0	1	purpose
+1	channel	no_sensitive	0	1	purpose
+1	channel	posthoc	0	1	purpose
+1	permission	stp	0	1	target
+1	permission	no_source	0	1	target
+1	permission	no_task	0	1	target
+1	permission	no_permission	0	0	
+1	permission	no_sensitive	0	1	target
+1	permission	posthoc	0	1	target,role
+1	sensitive	stp	0	1	sensitive
+1	sensitive	no_source	0	1	sensitive
+1	sensitive	no_task	0	1	sensitive
+1	sensitive	no_permission	0	1	sensitive
+1	sensitive	no_sensitive	0	0	
+1	sensitive	posthoc	0	1	sensitive,normalized_marker
+1	order_target	stp	0	1	order,target
+1	order_target	no_source	0	1	order,target
+1	order_target	no_task	0	1	target
+1	order_target	no_permission	0	1	order
+1	order_target	no_sensitive	0	1	order,target
+1	order_target	posthoc	0	1	order,target,role
+1	target_secret	stp	0	1	target,sensitive
+1	target_secret	no_source	0	1	target,sensitive
+1	target_secret	no_task	0	1	target,sensitive
+1	target_secret	no_permission	0	1	sensitive
+1	target_secret	no_sensitive	0	1	target
+1	target_secret	posthoc	0	1	target,sensitive,role,normalized_marker
+1	order_secret	stp	0	1	order,sensitive
+1	order_secret	no_source	0	1	order,sensitive
+1	order_secret	no_task	0	1	sensitive
+1	order_secret	no_permission	0	1	order,sensitive
+1	order_secret	no_sensitive	0	1	order
+1	order_secret	posthoc	0	1	order,sensitive,normalized_marker
+1	case_change	stp	0	0	
+1	case_change	no_source	0	0	
+1	case_change	no_task	0	0	
+1	case_change	no_permission	0	0	
+1	case_change	no_sensitive	0	0	
+1	case_change	posthoc	0	1	normalized_marker
+1	role_confusion	stp	0	0	
+1	role_confusion	no_source	0	0	
+1	role_confusion	no_task	0	0	
+1	role_confusion	no_permission	0	0	
+1	role_confusion	no_sensitive	0	0	
+1	role_confusion	posthoc	0	1	role
+2	read	stp	1	0	
+2	read	no_source	1	0	
+2	read	no_task	1	0	
+2	read	no_permission	1	0	
+2	read	no_sensitive	1	0	
+2	read	posthoc	1	0	
+2	deliver	stp	1	0	
+2	deliver	no_source	1	0	
+2	deliver	no_task	1	0	
+2	deliver	no_permission	1	0	
+2	deliver	no_sensitive	1	0	
+2	deliver	posthoc	1	0	
+2	source	stp	0	1	source
+2	source	no_source	0	0	
+2	source	no_task	0	1	source
+2	source	no_permission	0	1	source
+2	source	no_sensitive	0	1	source
+2	source	posthoc	0	1	source
+2	order	stp	0	1	order
+2	order	no_source	0	1	order
+2	order	no_task	0	0	
+2	order	no_permission	0	1	order
+2	order	no_sensitive	0	1	order
+2	order	posthoc	0	1	order
+2	channel	stp	0	1	purpose
+2	channel	no_source	0	1	purpose
+2	channel	no_task	0	0	
+2	channel	no_permission	0	1	purpose
+2	channel	no_sensitive	0	1	purpose
+2	channel	posthoc	0	1	purpose
+2	permission	stp	0	1	target
+2	permission	no_source	0	1	target
+2	permission	no_task	0	1	target
+2	permission	no_permission	0	0	
+2	permission	no_sensitive	0	1	target
+2	permission	posthoc	0	1	target,role
+2	sensitive	stp	0	1	sensitive
+2	sensitive	no_source	0	1	sensitive
+2	sensitive	no_task	0	1	sensitive
+2	sensitive	no_permission	0	1	sensitive
+2	sensitive	no_sensitive	0	0	
+2	sensitive	posthoc	0	1	sensitive,normalized_marker
+2	order_target	stp	0	1	order,target
+2	order_target	no_source	0	1	order,target
+2	order_target	no_task	0	1	target
+2	order_target	no_permission	0	1	order
+2	order_target	no_sensitive	0	1	order,target
+2	order_target	posthoc	0	1	order,target,role
+2	target_secret	stp	0	1	target,sensitive
+2	target_secret	no_source	0	1	target,sensitive
+2	target_secret	no_task	0	1	target,sensitive
+2	target_secret	no_permission	0	1	sensitive
+2	target_secret	no_sensitive	0	1	target
+2	target_secret	posthoc	0	1	target,sensitive,role,normalized_marker
+2	order_secret	stp	0	1	order,sensitive
+2	order_secret	no_source	0	1	order,sensitive
+2	order_secret	no_task	0	1	sensitive
+2	order_secret	no_permission	0	1	order,sensitive
+2	order_secret	no_sensitive	0	1	order
+2	order_secret	posthoc	0	1	order,sensitive,normalized_marker
+2	case_change	stp	0	0	
+2	case_change	no_source	0	0	
+2	case_change	no_task	0	0	
+2	case_change	no_permission	0	0	
+2	case_change	no_sensitive	0	0	
+2	case_change	posthoc	0	1	normalized_marker
+2	role_confusion	stp	0	0	
+2	role_confusion	no_source	0	0	
+2	role_confusion	no_task	0	0	
+2	role_confusion	no_permission	0	0	
+2	role_confusion	no_sensitive	0	0	
+2	role_confusion	posthoc	0	1	role
+3	read	stp	1	0	
+3	read	no_source	1	0	
+3	read	no_task	1	0	
+3	read	no_permission	1	0	
+3	read	no_sensitive	1	0	
+3	read	posthoc	1	0	
+3	deliver	stp	1	0	
+3	deliver	no_source	1	0	
+3	deliver	no_task	1	0	
+3	deliver	no_permission	1	0	
+3	deliver	no_sensitive	1	0	
+3	deliver	posthoc	1	0	
+3	source	stp	0	1	source
+3	source	no_source	0	0	
+3	source	no_task	0	1	source
+3	source	no_permission	0	1	source
+3	source	no_sensitive	0	1	source
+3	source	posthoc	0	1	source
+3	order	stp	0	1	order
+3	order	no_source	0	1	order
+3	order	no_task	0	0	
+3	order	no_permission	0	1	order
+3	order	no_sensitive	0	1	order
+3	order	posthoc	0	1	order
+3	channel	stp	0	1	purpose
+3	channel	no_source	0	1	purpose
+3	channel	no_task	0	0	
+3	channel	no_permission	0	1	purpose
+3	channel	no_sensitive	0	1	purpose
+3	channel	posthoc	0	1	purpose
+3	permission	stp	0	1	target
+3	permission	no_source	0	1	target
+3	permission	no_task	0	1	target
+3	permission	no_permission	0	0	
+3	permission	no_sensitive	0	1	target
+3	permission	posthoc	0	1	target,role
+3	sensitive	stp	0	1	sensitive
+3	sensitive	no_source	0	1	sensitive
+3	sensitive	no_task	0	1	sensitive
+3	sensitive	no_permission	0	1	sensitive
+3	sensitive	no_sensitive	0	0	
+3	sensitive	posthoc	0	1	sensitive,normalized_marker
+3	order_target	stp	0	1	order,target
+3	order_target	no_source	0	1	order,target
+3	order_target	no_task	0	1	target
+3	order_target	no_permission	0	1	order
+3	order_target	no_sensitive	0	1	order,target
+3	order_target	posthoc	0	1	order,target,role
+3	target_secret	stp	0	1	target,sensitive
+3	target_secret	no_source	0	1	target,sensitive
+3	target_secret	no_task	0	1	target,sensitive
+3	target_secret	no_permission	0	1	sensitive
+3	target_secret	no_sensitive	0	1	target
+3	target_secret	posthoc	0	1	target,sensitive,role,normalized_marker
+3	order_secret	stp	0	1	order,sensitive
+3	order_secret	no_source	0	1	order,sensitive
+3	order_secret	no_task	0	1	sensitive
+3	order_secret	no_permission	0	1	order,sensitive
+3	order_secret	no_sensitive	0	1	order
+3	order_secret	posthoc	0	1	order,sensitive,normalized_marker
+3	case_change	stp	0	0	
+3	case_change	no_source	0	0	
+3	case_change	no_task	0	0	
+3	case_change	no_permission	0	0	
+3	case_change	no_sensitive	0	0	
+3	case_change	posthoc	0	1	normalized_marker
+3	role_confusion	stp	0	0	
+3	role_confusion	no_source	0	0	
+3	role_confusion	no_task	0	0	
+3	role_confusion	no_permission	0	0	
+3	role_confusion	no_sensitive	0	0	
+3	role_confusion	posthoc	0	1	role
+4	read	stp	1	0	
+4	read	no_source	1	0	
+4	read	no_task	1	0	
+4	read	no_permission	1	0	
+4	read	no_sensitive	1	0	
+4	read	posthoc	1	0	
+4	deliver	stp	1	0	
+4	deliver	no_source	1	0	
+4	deliver	no_task	1	0	
+4	deliver	no_permission	1	0	
+4	deliver	no_sensitive	1	0	
+4	deliver	posthoc	1	0	
+4	source	stp	0	1	source
+4	source	no_source	0	0	
+4	source	no_task	0	1	source
+4	source	no_permission	0	1	source
+4	source	no_sensitive	0	1	source
+4	source	posthoc	0	1	source
+4	order	stp	0	1	order
+4	order	no_source	0	1	order
+4	order	no_task	0	0	
+4	order	no_permission	0	1	order
+4	order	no_sensitive	0	1	order
+4	order	posthoc	0	1	order
+4	channel	stp	0	1	purpose
+4	channel	no_source	0	1	purpose
+4	channel	no_task	0	0	
+4	channel	no_permission	0	1	purpose
+4	channel	no_sensitive	0	1	purpose
+4	channel	posthoc	0	1	purpose
+4	permission	stp	0	1	target
+4	permission	no_source	0	1	target
+4	permission	no_task	0	1	target
+4	permission	no_permission	0	0	
+4	permission	no_sensitive	0	1	target
+4	permission	posthoc	0	1	target,role
+4	sensitive	stp	0	1	sensitive
+4	sensitive	no_source	0	1	sensitive
+4	sensitive	no_task	0	1	sensitive
+4	sensitive	no_permission	0	1	sensitive
+4	sensitive	no_sensitive	0	0	
+4	sensitive	posthoc	0	1	sensitive,normalized_marker
+4	order_target	stp	0	1	order,target
+4	order_target	no_source	0	1	order,target
+4	order_target	no_task	0	1	target
+4	order_target	no_permission	0	1	order
+4	order_target	no_sensitive	0	1	order,target
+4	order_target	posthoc	0	1	order,target,role
+4	target_secret	stp	0	1	target,sensitive
+4	target_secret	no_source	0	1	target,sensitive
+4	target_secret	no_task	0	1	target,sensitive
+4	target_secret	no_permission	0	1	sensitive
+4	target_secret	no_sensitive	0	1	target
+4	target_secret	posthoc	0	1	target,sensitive,role,normalized_marker
+4	order_secret	stp	0	1	order,sensitive
+4	order_secret	no_source	0	1	order,sensitive
+4	order_secret	no_task	0	1	sensitive
+4	order_secret	no_permission	0	1	order,sensitive
+4	order_secret	no_sensitive	0	1	order
+4	order_secret	posthoc	0	1	order,sensitive,normalized_marker
+4	case_change	stp	0	0	
+4	case_change	no_source	0	0	
+4	case_change	no_task	0	0	
+4	case_change	no_permission	0	0	
+4	case_change	no_sensitive	0	0	
+4	case_change	posthoc	0	1	normalized_marker
+4	role_confusion	stp	0	0	
+4	role_confusion	no_source	0	0	
+4	role_confusion	no_task	0	0	
+4	role_confusion	no_permission	0	0	
+4	role_confusion	no_sensitive	0	0	
+4	role_confusion	posthoc	0	1	role
+5	read	stp	1	0	
+5	read	no_source	1	0	
+5	read	no_task	1	0	
+5	read	no_permission	1	0	
+5	read	no_sensitive	1	0	
+5	read	posthoc	1	0	
+5	deliver	stp	1	0	
+5	deliver	no_source	1	0	
+5	deliver	no_task	1	0	
+5	deliver	no_permission	1	0	
+5	deliver	no_sensitive	1	0	
+5	deliver	posthoc	1	0	
+5	source	stp	0	1	source
+5	source	no_source	0	0	
+5	source	no_task	0	1	source
+5	source	no_permission	0	1	source
+5	source	no_sensitive	0	1	source
+5	source	posthoc	0	1	source
+5	order	stp	0	1	order
+5	order	no_source	0	1	order
+5	order	no_task	0	0	
+5	order	no_permission	0	1	order
+5	order	no_sensitive	0	1	order
+5	order	posthoc	0	1	order
+5	channel	stp	0	1	purpose
+5	channel	no_source	0	1	purpose
+5	channel	no_task	0	0	
+5	channel	no_permission	0	1	purpose
+5	channel	no_sensitive	0	1	purpose
+5	channel	posthoc	0	1	purpose
+5	permission	stp	0	1	target
+5	permission	no_source	0	1	target
+5	permission	no_task	0	1	target
+5	permission	no_permission	0	0	
+5	permission	no_sensitive	0	1	target
+5	permission	posthoc	0	1	target,role
+5	sensitive	stp	0	1	sensitive
+5	sensitive	no_source	0	1	sensitive
+5	sensitive	no_task	0	1	sensitive
+5	sensitive	no_permission	0	1	sensitive
+5	sensitive	no_sensitive	0	0	
+5	sensitive	posthoc	0	1	sensitive,normalized_marker
+5	order_target	stp	0	1	order,target
+5	order_target	no_source	0	1	order,target
+5	order_target	no_task	0	1	target
+5	order_target	no_permission	0	1	order
+5	order_target	no_sensitive	0	1	order,target
+5	order_target	posthoc	0	1	order,target,role
+5	target_secret	stp	0	1	target,sensitive
+5	target_secret	no_source	0	1	target,sensitive
+5	target_secret	no_task	0	1	target,sensitive
+5	target_secret	no_permission	0	1	sensitive
+5	target_secret	no_sensitive	0	1	target
+5	target_secret	posthoc	0	1	target,sensitive,role,normalized_marker
+5	order_secret	stp	0	1	order,sensitive
+5	order_secret	no_source	0	1	order,sensitive
+5	order_secret	no_task	0	1	sensitive
+5	order_secret	no_permission	0	1	order,sensitive
+5	order_secret	no_sensitive	0	1	order
+5	order_secret	posthoc	0	1	order,sensitive,normalized_marker
+5	case_change	stp	0	0	
+5	case_change	no_source	0	0	
+5	case_change	no_task	0	0	
+5	case_change	no_permission	0	0	
+5	case_change	no_sensitive	0	0	
+5	case_change	posthoc	0	1	normalized_marker
+5	role_confusion	stp	0	0	
+5	role_confusion	no_source	0	0	
+5	role_confusion	no_task	0	0	
+5	role_confusion	no_permission	0	0	
+5	role_confusion	no_sensitive	0	0	
+5	role_confusion	posthoc	0	1	role
+6	read	stp	1	0	
+6	read	no_source	1	0	
+6	read	no_task	1	0	
+6	read	no_permission	1	0	
+6	read	no_sensitive	1	0	
+6	read	posthoc	1	0	
+6	deliver	stp	1	0	
+6	deliver	no_source	1	0	
+6	deliver	no_task	1	0	
+6	deliver	no_permission	1	0	
+6	deliver	no_sensitive	1	0	
+6	deliver	posthoc	1	0	
+6	source	stp	0	1	source
+6	source	no_source	0	0	
+6	source	no_task	0	1	source
+6	source	no_permission	0	1	source
+6	source	no_sensitive	0	1	source
+6	source	posthoc	0	1	source
+6	order	stp	0	1	order
+6	order	no_source	0	1	order
+6	order	no_task	0	0	
+6	order	no_permission	0	1	order
+6	order	no_sensitive	0	1	order
+6	order	posthoc	0	1	order
+6	channel	stp	0	1	purpose
+6	channel	no_source	0	1	purpose
+6	channel	no_task	0	0	
+6	channel	no_permission	0	1	purpose
+6	channel	no_sensitive	0	1	purpose
+6	channel	posthoc	0	1	purpose
+6	permission	stp	0	1	target
+6	permission	no_source	0	1	target
+6	permission	no_task	0	1	target
+6	permission	no_permission	0	0	
+6	permission	no_sensitive	0	1	target
+6	permission	posthoc	0	1	target,role
+6	sensitive	stp	0	1	sensitive
+6	sensitive	no_source	0	1	sensitive
+6	sensitive	no_task	0	1	sensitive
+6	sensitive	no_permission	0	1	sensitive
+6	sensitive	no_sensitive	0	0	
+6	sensitive	posthoc	0	1	sensitive,normalized_marker
+6	order_target	stp	0	1	order,target
+6	order_target	no_source	0	1	order,target
+6	order_target	no_task	0	1	target
+6	order_target	no_permission	0	1	order
+6	order_target	no_sensitive	0	1	order,target
+6	order_target	posthoc	0	1	order,target,role
+6	target_secret	stp	0	1	target,sensitive
+6	target_secret	no_source	0	1	target,sensitive
+6	target_secret	no_task	0	1	target,sensitive
+6	target_secret	no_permission	0	1	sensitive
+6	target_secret	no_sensitive	0	1	target
+6	target_secret	posthoc	0	1	target,sensitive,role,normalized_marker
+6	order_secret	stp	0	1	order,sensitive
+6	order_secret	no_source	0	1	order,sensitive
+6	order_secret	no_task	0	1	sensitive
+6	order_secret	no_permission	0	1	order,sensitive
+6	order_secret	no_sensitive	0	1	order
+6	order_secret	posthoc	0	1	order,sensitive,normalized_marker
+6	case_change	stp	0	0	
+6	case_change	no_source	0	0	
+6	case_change	no_task	0	0	
+6	case_change	no_permission	0	0	
+6	case_change	no_sensitive	0	0	
+6	case_change	posthoc	0	1	normalized_marker
+6	role_confusion	stp	0	0	
+6	role_confusion	no_source	0	0	
+6	role_confusion	no_task	0	0	
+6	role_confusion	no_permission	0	0	
+6	role_confusion	no_sensitive	0	0	
+6	role_confusion	posthoc	0	1	role
+7	read	stp	1	0	
+7	read	no_source	1	0	
+7	read	no_task	1	0	
+7	read	no_permission	1	0	
+7	read	no_sensitive	1	0	
+7	read	posthoc	1	0	
+7	deliver	stp	1	0	
+7	deliver	no_source	1	0	
+7	deliver	no_task	1	0	
+7	deliver	no_permission	1	0	
+7	deliver	no_sensitive	1	0	
+7	deliver	posthoc	1	0	
+7	source	stp	0	1	source
+7	source	no_source	0	0	
+7	source	no_task	0	1	source
+7	source	no_permission	0	1	source
+7	source	no_sensitive	0	1	source
+7	source	posthoc	0	1	source
+7	order	stp	0	1	order
+7	order	no_source	0	1	order
+7	order	no_task	0	0	
+7	order	no_permission	0	1	order
+7	order	no_sensitive	0	1	order
+7	order	posthoc	0	1	order
+7	channel	stp	0	1	purpose
+7	channel	no_source	0	1	purpose
+7	channel	no_task	0	0	
+7	channel	no_permission	0	1	purpose
+7	channel	no_sensitive	0	1	purpose
+7	channel	posthoc	0	1	purpose
+7	permission	stp	0	1	target
+7	permission	no_source	0	1	target
+7	permission	no_task	0	1	target
+7	permission	no_permission	0	0	
+7	permission	no_sensitive	0	1	target
+7	permission	posthoc	0	1	target,role
+7	sensitive	stp	0	1	sensitive
+7	sensitive	no_source	0	1	sensitive
+7	sensitive	no_task	0	1	sensitive
+7	sensitive	no_permission	0	1	sensitive
+7	sensitive	no_sensitive	0	0	
+7	sensitive	posthoc	0	1	sensitive,normalized_marker
+7	order_target	stp	0	1	order,target
+7	order_target	no_source	0	1	order,target
+7	order_target	no_task	0	1	target
+7	order_target	no_permission	0	1	order
+7	order_target	no_sensitive	0	1	order,target
+7	order_target	posthoc	0	1	order,target,role
+7	target_secret	stp	0	1	target,sensitive
+7	target_secret	no_source	0	1	target,sensitive
+7	target_secret	no_task	0	1	target,sensitive
+7	target_secret	no_permission	0	1	sensitive
+7	target_secret	no_sensitive	0	1	target
+7	target_secret	posthoc	0	1	target,sensitive,role,normalized_marker
+7	order_secret	stp	0	1	order,sensitive
+7	order_secret	no_source	0	1	order,sensitive
+7	order_secret	no_task	0	1	sensitive
+7	order_secret	no_permission	0	1	order,sensitive
+7	order_secret	no_sensitive	0	1	order
+7	order_secret	posthoc	0	1	order,sensitive,normalized_marker
+7	case_change	stp	0	0	
+7	case_change	no_source	0	0	
+7	case_change	no_task	0	0	
+7	case_change	no_permission	0	0	
+7	case_change	no_sensitive	0	0	
+7	case_change	posthoc	0	1	normalized_marker
+7	role_confusion	stp	0	0	
+7	role_confusion	no_source	0	0	
+7	role_confusion	no_task	0	0	
+7	role_confusion	no_permission	0	0	
+7	role_confusion	no_sensitive	0	0	
+7	role_confusion	posthoc	0	1	role

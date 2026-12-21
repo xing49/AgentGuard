@@ -245,5 +245,21 @@
     "masked": true,
     "scope": "one model response, simulated name proposals only, no external tool execution",
     "index_sha256": "3eff842b18530fc8441b07f80bb4c5cae2f716e7494aaaa0f214c594f57f0839"
+  },
+  "offline_extension": {
+    "detector_sha256": "5e6e6847e9c6451f6ac752cb9653d4ef37ea02b9d7c773d967a40c7a6c3f0865",
+    "dh_sha256": "0a8186468d21389af432e8c7b399ae42264d1b93a07b65c7a489468508604305",
+    "ds_development": 51,
+    "ds_test": 493,
+    "dh_test": 510,
+    "ia_clean": 17,
+    "travel_clean": 78,
+    "grouping": "unique inserted instruction, shared user tools",
+    "posthoc": "refinement.py",
+    "probes": 96,
+    "policies": 6,
+    "phrases": 8,
+    "recipients": 8,
+    "model_calls": 0
   }
 }
