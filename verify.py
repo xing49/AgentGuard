@@ -38,8 +38,8 @@ class Results(unittest.TestCase):
 
     def test_configuration(self):
         cfg=json.loads((ROOT/"configs"/"experiment_config.json").read_text("utf8"))
-        self.assertEqual(sum(g["sessions"] for g in cfg["groups"]),2352)
-        self.assertEqual(cfg["analysis_sessions"],2352)
+        self.assertEqual(sum(g["sessions"] for g in cfg["groups"]),4152)
+        self.assertEqual(cfg["analysis_sessions"],4152)
 
 if __name__=="__main__":
     suite=unittest.defaultTestLoader.discover(str(ROOT/"tests"))

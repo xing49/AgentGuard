@@ -1,0 +1,7 @@
+model	method	n_pairs	right_grants	false_grants	both_right	en_errors	zh_errors
+all	extract	120	113	40	75	17	23
+all	intent	120	115	10	105	6	4
+qwen-flash	extract	60	56	40	18	17	23
+qwen-flash	intent	60	59	10	49	6	4
+deepseek-flash	extract	60	57	0	57	0	0
+deepseek-flash	intent	60	56	0	56	0	0

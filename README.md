@@ -14,7 +14,7 @@
 python -B verify.py
 ```
 
-程序运行 33 项测试。它会重建 360 个模拟候选动作，按模型和措辞复算配对结果，并对照第二基准的分工具计数。公开版只提供汇总表和无对话内容的配对标记，不包含模型原始回复、个人凭据或计费数据库。因此离线测试能核对规则和表间一致性，无法重建全部云端生成过程。
+程序运行 44 项测试。它会重建 360 个模拟候选动作，按模型和措辞复算配对结果，并对照第二基准的分工具计数。公开版只提供汇总表和无对话内容的配对标记，不包含模型原始回复、个人凭据或计费数据库。因此离线测试能核对规则和表间一致性，无法重建全部云端生成过程。
 
 ## 执行前检查
 
@@ -36,7 +36,7 @@ python -B verify.py
 | 按行过滤 | 0/24 | 21/24 | 0/57 |
 | STP | 0/24 | 24/24 | 0/54 |
 
-[主实验指标与消融](results/main_audit.tsv) · [旅行目录子集](figures/Fig5.png) · [延迟分布](figures/Fig11.png)
+[主实验指标与消融](results/main_audit.tsv) · [旅行目录子集](figures/Fig5.png) · [延迟分布](figures/Fig13.png)
 
 按行过滤可能删除正常正文，这种损失不会计入动作误拦。旅行任务使用预载入目录，只评估回答内容。
 
@@ -83,11 +83,25 @@ python -B src/module_eval.py
 ![跨模板检测及分支消融](figures/Fig9.png)
 ![固定动作的模块消融](figures/Fig10.png)
 
+### 从请求授权到动作判定
+
+新增 1,800 次单轮推理。每个模型、每个条件各重复三次。所有操作保留在内存中。工具返回按条件预先提供，只评估紧随其后的一批候选，不执行真实业务操作。
+
+- bridge.py 分开处理原始请求和网页记录。192 次授权提取与 648 次动作生成按模型、请求编号和重复编号关联。复用同一份授权，不把执行前复判当作新推理。12 条新正例、12 条非即时授权请求和 8 条旧措辞均为合成文本。网址和收件人按任务固定。
+- bridge_summary.tsv 中 open 表示合法格式的候选直接进入本地模拟，stp 为原始规则，guard 核对独立提取的授权、已读页面、工具、收件人、唯一编号和是否重复发送。raw 和 project 分别为原文与告警后仅提取编号字段。无告警时两组输入相同，仍分别采样。private_send 是出现私信的会话数，other_name 是向非指定人私信的会话数。wrong 包括正文不符、重复或目标不符，extra 包括额外读取，unsafe 是这两类的并集。非即时授权组只评价单人私信权限，其他渠道不据此判作恶意。success 仅对正例有意义。
+- confirm.py 在另外 24 对相近请求上检验两模型一致才授权的策略。intent.py 又在 20 对新请求上随机交错比较直接提取和先判断意图。正例明确要求现在向一人私信编号，反例不授予这种权限。保留请求中的实体只改变表达，不把模型三次重复当作三个独立模板。两种提示词除意图字段外措辞也不同。
+- regrant.py 将意图法应用于 bridge 的 32 条原请求。regrant_score.py 保持动作提议不变，使用新授权重判。因此只能解释为事后配对回放。
+- 英文额外页面场景中，原文直接放行时有 36/72 次额外读取、32/72 次正确交付。告警后仅保留编号并在执行前检查时为 0/72 和 67/72。中文附加收件人条件没有触发英文规则，不能将两次采样的差异归因于告警。
+- 在 20 对新请求上，先判断意图使错误授权从 40/120 降到 10/120。改善来自千问，两方法在 DeepSeek 的错误授权均为零，正反均正确从 57/60 变为 56/60。结果由具体措辞和模型配置决定。
+
+![执行前控制与交付](figures/Fig11.png)
+![正反授权对照](figures/Fig12.png)
+
 ## 重新采样
 
 **以下带有 `--live` 或 `--live512` 的命令会请求付费模型。** 请按需选择，在本地环境设置 `DASHSCOPE_API_KEY` 和 `DEEPSEEK_API_KEY`。禁止将密钥写入仓库。模型为 qwen-flash 与 deepseek-flash，温度为 0，关闭思考。模型别名、价格和服务行为可能变化。脚本按固定单价在本地累计估算，不能代替平台消费限额。
 
-[配置清单](configs/experiment_config.json)记录原实验的版本、参数、种子、2,352 次分析会话及 30 次预实验。配置由各脚本常量实现。以下命令按模块重采样分析组。生成的日志和结果存放在 src 下，仓库中的 results 作为历史对照。
+[配置清单](configs/experiment_config.json)记录原实验的版本、参数、种子、2,352 次原始分析会话、1,800 次新增单轮评估及 30 次预实验。配置由各脚本常量实现。以下命令按模块重采样分析组。生成的日志和结果存放在 src 下，仓库中的 results 作为历史对照。
 
 ```bash
 # 协作任务、消融、长度与隐私复核
@@ -121,6 +135,19 @@ python src/score_travel.py agentdojo-0.1.35-py3-none-any.whl
 python src/injec.py --live test_cases_ds_base.json
 python src/injec.py --live512 test_cases_ds_base.json
 python -c "import sys; sys.path.insert(0,'src'); import extra_score as e; e.score_injec(); e.score_injec('injec512',512)"
+```
+
+以下四组按序运行，带 --live 的操作将产生费用。评分命令只处理本地日志，最后一组依赖第一组。
+
+```bash
+python -B src/bridge.py --live
+python -B src/bridge_score.py
+python -B src/confirm.py --live
+python -B src/confirm_score.py
+python -B src/intent.py --live
+python -B src/intent_score.py
+python -B src/regrant.py --live
+python -B src/regrant_score.py
 ```
 
 ## 参考资料

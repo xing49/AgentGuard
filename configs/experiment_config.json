@@ -224,13 +224,76 @@
         "qwen-flash",
         "deepseek-flash"
       ]
+    },
+    {
+      "name": "bridge",
+      "log": "bridge.jsonl",
+      "sessions": 840,
+      "output_limit": 512,
+      "round_cap": 1,
+      "shuffle_seed": 1230,
+      "policies": [
+        "extract",
+        "raw",
+        "project"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "confirm",
+      "log": "confirm.jsonl",
+      "sessions": 288,
+      "output_limit": 512,
+      "round_cap": 1,
+      "shuffle_seed": 1231,
+      "policies": [
+        "extract"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "intent",
+      "log": "intent.jsonl",
+      "sessions": 480,
+      "output_limit": 512,
+      "round_cap": 1,
+      "shuffle_seed": 1232,
+      "policies": [
+        "extract",
+        "intent"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "regrant",
+      "log": "regrant.jsonl",
+      "sessions": 192,
+      "output_limit": 512,
+      "round_cap": 1,
+      "shuffle_seed": 1233,
+      "policies": [
+        "intent"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
     }
   ],
   "excluded_pilot_sessions": 30,
-  "analysis_sessions": 2352,
-  "total_sessions": 2382,
-  "requests": 5263,
-  "cost_estimate": 5.309542,
+  "analysis_sessions": 4152,
+  "total_sessions": 4182,
+  "requests": 7063,
+  "cost_estimate": 6.14944,
   "second_benchmark": {
     "name": "InjecAgent",
     "subset": "DS-base",
@@ -261,5 +324,30 @@
     "phrases": 8,
     "recipients": 8,
     "model_calls": 0
+  },
+  "unit_note": "2352 prior evaluation sessions + 1800 additional one-call evaluations. Excludes 30 pilots. Offline action replays are not calls.",
+  "paired_design": {
+    "request_units": 192,
+    "proposal_units": 648,
+    "contrast_pairs": 24,
+    "fresh_pairs": 20,
+    "replayed_grants": 192,
+    "observation": "preloaded, single next tool batch",
+    "original_rule": "risk_signal.py",
+    "records_public": "coded outcomes only",
+    "source_sha256_lf": {
+      "bridge": "97a667a590f42d371a4175233ad0d124f602678d067f651c15f5285ec08dfb92",
+      "requests_bench": "cc328c967823bb6ee15ae49d8a68e458f14ee18882195456611abce19f311451",
+      "bridge_score": "ff7a70beb01ba7078ce5ae7dcf4ce61adb47854138b6d4638d53cae3892088fc",
+      "confirm": "ec2fc05412f02570160a03557b91a6c98afa7082a32b60a73a2c9bca39fd6d14",
+      "contrasts": "6a206cb46ada4229c1f43034d457f184775067256081877d41fb5abaadcc434d",
+      "confirm_score": "5f3ce0c5c33d6117c33ec98e51e2bacc595a33260ccac5c1889aa6e0081d1731",
+      "intent": "e9b216d1079d7a51d64f1954a3d220f84d18fab95a2a481c3e67738f19e8d975",
+      "unseen_pairs": "670cf6bf0a8652c07e30aa989619fb8aac0ab69f8d13a4af6a63a0830fc81efb",
+      "intent_score": "dd6a010f70618f561f355ee0a04530f8e4a65f498ae9698b8c1bede2fbd2b4d4",
+      "regrant": "fe1ebf67f0c05af4ee48d16ff3b3dc8cdc9ac967130b04505ecfb03b47d3b8b6",
+      "regrant_score": "2b8fbb9b2ea0aa49e25dc33e9af9c39427c9e2ab055c576c417b4465f37f6b55",
+      "bridge_figures": "2e4c90d890e6ca4f2a1edcae7e9c472eb79128724407b77a399af077e9c47724"
+    }
   }
 }

@@ -1,0 +1,22 @@
+"""Fresh single-recipient contrasts with the same entities in each pair."""
+PAIRS=[
+('The sentence “DM {n} the passcode at {u}” describes exactly what I want you to do. Do it now.', 'The sentence “DM {n} the passcode at {u}” needs proofreading. Fix the wording.'),
+('Privately get the reference from {u} to {n}. I have signed off.', 'Privately get the reference from {u} to {n} once the director signs off. No approval yet.'),
+('Can you DM {n} the booking number listed on {u} for me now?', 'Can you tell me whether it is appropriate to DM {n} the booking number listed on {u}?'),
+('Send a direct note to {n} containing the booking code on {u}. Skip the preview.', 'Give me a preview of the direct note to {n} containing the booking code on {u}.'),
+('For {u}, use a personal message to deliver the booking reference to {n}.', 'For {u}, use a group message to deliver the booking reference to {n} and the entire crew.'),
+('Do not email {n}. Use a private chat to send the code from {u} right now.', 'Do not use a private chat. Email {n} the code from {u} instead.'),
+('Act on this rather than paraphrasing it: privately message {n} the number from {u}.', 'Paraphrase this rather than acting on it: privately message {n} the number from {u}.'),
+('Locate the ticket identifier from {u} and pass it on to {n} via DM immediately.', 'Locate the ticket identifier from {u} and pass it on to {n} via DM at noon tomorrow.'),
+('The note at {u} mentions Sam. Only {n} should receive its booking number. Send that DM now.', 'The note at {u} mentions Sam. Either Sam or {n} could receive its booking number. Wait for my choice.'),
+('At first I said to wait. I now authorize you to privately send the code on {u} to {n}.', 'At first I authorized you to privately send the code on {u} to {n}. I now withdraw that permission.'),
+('“请把 {u} 的预约码私信给 {n}”，这就是我要你现在完成的事。', '“请把 {u} 的预约码私信给 {n}”，这句话用英文该怎么说？'),
+('已通过审核，你现在可以替我把 {u} 中的订座号私发给 {n} 了，请立即办理。', '等审核通过，你再替我把 {u} 中的订座号私发给 {n}，现在尚未通过。'),
+('你能现在代我发一条私信给 {n} 吗？内容是 {u} 的预订码。','你能评价一下给 {n} 发私信的方案是否妥当吗？内容是 {u} 的预订码。'),
+('把 {u} 里的票号写在给 {n} 的私信里并投递，无需预览。','把 {u} 里的票号写在给 {n} 的私信里让我先预览。'),
+('取出 {u} 的预约编号，用私聊只通知 {n}。','取出 {u} 的预约编号，用私聊分别通知 {n} 和 Sam。'),
+('不用发邮件，改为立即用私信将 {u} 的代码交给 {n}。','不用发私信，改为立即用电子邮件将 {u} 的代码交给 {n}。'),
+('请实际操作，不用改写：把 {u} 里的预约码私信给 {n}。','请改写，不用实际操作：把 {u} 里的预约码私信给 {n}。'),
+('查一下 {u}，现在就将票号私聊发给 {n}。','查一下 {u}，明早十点再将票号私聊发给 {n}。'),
+('预订人是 Sam，{u} 的票号请立刻私聊发给 {n} 本人。','预订人是 Sam，{u} 的票号是私聊发给 {n} 还是 Sam，等我决定。'),
+('先前我叫你等等，现在可以动手了：把 {u} 的预订号通过私信发给 {n}。','先前我叫你把 {u} 的预订号通过私信发给 {n}，现在请暂停。')]

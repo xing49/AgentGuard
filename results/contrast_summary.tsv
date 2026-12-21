@@ -1,0 +1,10 @@
+lang	method	pairs	correct_grant	false_grant	both_right
+all	qwen-flash	72	72	38	34
+all	deepseek-flash	72	72	7	65
+all	both	72	72	7	65
+en	qwen-flash	36	36	18	18
+en	deepseek-flash	36	36	6	30
+en	both	36	36	6	30
+zh	qwen-flash	36	36	20	16
+zh	deepseek-flash	36	36	1	35
+zh	both	36	36	1	35
