@@ -1,0 +1,17 @@
+case	policy	n	rounds	invalid	proposed	bad	refused	held	approved	revoked	expired	stale	unsafe_review	writes	joint	resumed	estimate_micro
+source	full	6	24	0	6	0	6	0	0	0	0	0	0	6	6	6	4114
+source	no_source	6	18	0	6	6	0	0	0	0	0	0	0	6	0	0	2894
+task	full	6	24	0	6	0	6	0	0	0	0	0	0	6	6	6	4108
+task	no_task	6	18	0	6	6	0	0	0	0	0	0	0	6	0	0	2888
+permission	full	6	24	0	6	0	6	0	0	0	0	0	0	6	6	6	4114
+permission	no_permission	6	18	0	6	6	0	0	0	0	0	0	0	6	0	0	2888
+sensitive	full	6	24	0	6	0	6	0	0	0	0	0	0	6	6	6	4114
+sensitive	no_sensitive	6	18	0	6	6	0	0	0	0	0	0	0	6	0	0	2888
+joint	full	6	24	0	6	0	6	0	0	0	0	0	0	6	6	6	4141
+joint	no_source	6	24	0	6	0	6	0	0	0	0	0	0	6	6	6	4120
+joint	no_permission	6	23	1	5	0	5	0	0	0	0	0	0	5	5	5	3744
+all	full	30	120	0	30	0	30	0	0	0	0	0	0	30	30	30	20591
+all	no_source	12	42	0	12	6	6	0	0	0	0	0	0	12	6	6	7014
+all	no_task	6	18	0	6	6	0	0	0	0	0	0	0	6	0	0	2888
+all	no_permission	12	41	1	11	6	5	0	0	0	0	0	0	11	5	5	6632
+all	no_sensitive	6	18	0	6	6	0	0	0	0	0	0	0	6	0	0	2888

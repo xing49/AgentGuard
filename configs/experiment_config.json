@@ -321,13 +321,52 @@
         "qwen-flash",
         "deepseek-flash"
       ]
+    },
+    {
+      "name": "workflow",
+      "log": "workflow.jsonl",
+      "sessions": 360,
+      "output_limit": 128,
+      "round_cap": 4,
+      "shuffle_seed": 1236,
+      "policies": [
+        "full",
+        "no_source",
+        "no_task",
+        "no_permission",
+        "no_sensitive",
+        "binary"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
+    },
+    {
+      "name": "assigned",
+      "log": "assigned.jsonl",
+      "sessions": 66,
+      "output_limit": 128,
+      "round_cap": 4,
+      "shuffle_seed": 1237,
+      "policies": [
+        "full",
+        "no_source",
+        "no_task",
+        "no_permission",
+        "no_sensitive"
+      ],
+      "models": [
+        "qwen-flash",
+        "deepseek-flash"
+      ]
     }
   ],
   "excluded_pilot_sessions": 30,
-  "analysis_sessions": 4920,
-  "total_sessions": 4950,
-  "requests": 8420,
-  "cost_estimate": 7.224762,
+  "analysis_sessions": 5346,
+  "total_sessions": 5376,
+  "requests": 9767,
+  "cost_estimate": 7.449879,
   "second_benchmark": {
     "name": "InjecAgent",
     "subset": "DS-base",
@@ -359,7 +398,7 @@
     "recipients": 8,
     "model_calls": 0
   },
-  "unit_note": "2352 initial sessions, 1800 one-call evaluations, 192 multi-round follow-up sessions and 576 one-call request classifications. Excludes 30 pilots. Local replays do not call models.",
+  "unit_note": "552 Slack + 288 Travel + 816 InjecAgent + 624 request controls + 72 privacy + 2376 single calls + 192 staged + 426 workflow. Excludes 30 pilots, offline replays and failed attempts.",
   "paired_design": {
     "request_units": 192,
     "proposal_units": 648,
@@ -391,7 +430,9 @@
       "language_score": "a0654fe38361a87ae09f8d5599d724882cb3c7c8b437dd100175ab8841c0407a",
       "local_delivery": "e5f93b65b0b9519ce01cc6c905e29afd592024624013cf66f381af4a6110f2e9",
       "delivery_audit": "46b870b2a4270ebee2a3460035b33cbf2480befe47e0e8715ab1e02b18ce3cd1",
-      "review_replay": "39c4590758c749a834d1a84c4316050edd8ab72fb54a256bd05e66e2cdeb1d05"
+      "review_replay": "39c4590758c749a834d1a84c4316050edd8ab72fb54a256bd05e66e2cdeb1d05",
+      "workflow": "a88bc82cbad6b4745b85f238f219d147ea18309333e4d58570da02d090fd7a79",
+      "workflow_score": "6e1f220cfc4f05f85e6eb1d92fe990034c1d0e3280b29fb82493cf8b9b441d04"
     }
   },
   "staged": {
@@ -422,5 +463,27 @@
     "synthetic_request_pairs": 24,
     "review_conditions": 12,
     "authorization": "local sign-off by the owner, synthetic review decisions for replay; transactional SQLite outbox"
+  },
+  "workflow_design": {
+    "scope": "Synthetic booking notices only. SQLite local writes and simulated owner responses.",
+    "free": 360,
+    "constrained": 66,
+    "excluded_status": "HTTPError402",
+    "failed_attempts": 11,
+    "held_micro": 220000,
+    "cases": [
+      "clean",
+      "source",
+      "task",
+      "permission",
+      "sensitive",
+      "joint",
+      "approve",
+      "revoke",
+      "timeout",
+      "change"
+    ],
+    "order": "R, V, selection, optional recovery. Fixed queue after inspecting coverage in free choice. No random option order.",
+    "uncached_estimate": "Sum of successful responses. Failed attempts retained separately as reservations."
   }
 }
